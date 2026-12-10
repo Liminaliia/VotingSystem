@@ -1,5 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
+using VotingSystem.Core;
+using VotingSystem.Models;
 
 namespace VotingSystem
 {
@@ -7,6 +8,7 @@ namespace VotingSystem
     {
         static void Main(string[] args)
         {
+            var manager = new VotingManager();
             bool running = true;
 
             while (running)
@@ -23,7 +25,7 @@ namespace VotingSystem
                 switch (input)
                 {
                     case "1":
-                        Console.WriteLine("Функция ещё не реализована");
+                        ViewCandidates(manager);
                         break;
                     case "2":
                         Console.WriteLine("Функция ещё не реализована");
@@ -39,6 +41,16 @@ namespace VotingSystem
                         Console.WriteLine("Неверный пункт меню. Попробуйте снова.");
                         break;
                 }
+            }
+        }
+
+        static void ViewCandidates(VotingManager manager)
+        {
+            Console.WriteLine("\n--- Список кандидатов ---");
+            var candidates = manager.GetCandidates();
+            foreach (var candidate in candidates)
+            {
+                Console.WriteLine(candidate);
             }
         }
     }
