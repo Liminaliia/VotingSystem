@@ -22,5 +22,15 @@ namespace VotingSystem.Core
         {
             return _candidates;
         }
+        public bool Vote(int candidateId)
+        {
+            var candidate = _candidates.Find(c => c.Id == candidateId);
+            if (candidate == null)
+            {
+                return false;
+            }
+            candidate.Votes++;
+            return true;
+        }
     }
 }
