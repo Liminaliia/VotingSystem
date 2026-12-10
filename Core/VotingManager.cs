@@ -32,5 +32,11 @@ namespace VotingSystem.Core
             candidate.Votes++;
             return true;
         }
+        public List<Candidate> GetResults()
+        {
+            var results = new List<Candidate>(_candidates);
+            results.Sort((a, b) => b.Votes.CompareTo(a.Votes));
+            return results;
+        }
     }
 }
