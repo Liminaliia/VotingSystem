@@ -28,7 +28,7 @@ namespace VotingSystem
                         ViewCandidates(manager);
                         break;
                     case "2":
-                        Console.WriteLine("Функция ещё не реализована");
+                        Vote(manager);
                         break;
                     case "3":
                         Console.WriteLine("Функция ещё не реализована");
@@ -51,6 +51,38 @@ namespace VotingSystem
             foreach (var candidate in candidates)
             {
                 Console.WriteLine(candidate);
+            }
+        }
+        static void Vote(VotingManager manager)
+        {
+            Console.WriteLine("\nГолосование");
+            var candidates = manager.GetCandidates();
+
+            Console.WriteLine("Выберите номер кандидата:");
+            foreach (var candidate in candidates)
+            {
+                Console.WriteLine($"  {candidate.Id}. {candidate.Name}");
+            }
+
+            Console.Write("Ваш выбор: ");
+            string? input = Console.ReadLine();
+
+            if (int.TryParse(input, out int candidateId))
+            {
+                bool success = manager.Vote(candidateId);
+                if (success)
+                {
+                    var candidate = candidates.Find(c => c.Id == candidateId);
+                    Console.WriteLine($"Голос засчитан за кандидата: {candidate!.Name}");
+                }
+                else
+                {
+                    Console.WriteLine("Кандидат с таким номером не найден.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Неверный ввод. Введите число.");
             }
         }
     }
