@@ -31,7 +31,7 @@ namespace VotingSystem
                         Vote(manager);
                         break;
                     case "3":
-                        Console.WriteLine("Функция ещё не реализована");
+                        ShowResults(manager);
                         break;
                     case "0":
                         running = false;
@@ -46,7 +46,7 @@ namespace VotingSystem
 
         static void ViewCandidates(VotingManager manager)
         {
-            Console.WriteLine("\n--- Список кандидатов ---");
+            Console.WriteLine("\nСписок кандидатов");
             var candidates = manager.GetCandidates();
             foreach (var candidate in candidates)
             {
@@ -84,6 +84,27 @@ namespace VotingSystem
             {
                 Console.WriteLine("Неверный ввод. Введите число.");
             }
+        }
+        static void ShowResults(VotingManager manager)
+        {
+            Console.WriteLine("\nРезультаты голосования");
+            var results = manager.GetResults();
+
+            int totalVotes = 0;
+            foreach (var candidate in results)
+            {
+                totalVotes += candidate.Votes;
+            }
+
+            foreach (var candidate in results)
+            {
+                double percent = totalVotes > 0
+                    ? (double)candidate.Votes / totalVotes * 100
+                    : 0;
+                Console.WriteLine($"{candidate.Name}: {candidate.Votes} голосов ({percent:F1}%)");
+            }
+
+            Console.WriteLine($"\nВсего голосов: {totalVotes}");
         }
     }
 }
